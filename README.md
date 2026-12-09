@@ -38,7 +38,7 @@
 4. 刷新 [https://linux.sb/](https://linux.sb/)，点击工具栏 **PureSB** 图标即可自由切换主题。
 
 ### 方式二：油猴 / 脚本猫单文件脚本
-- 如果已安装 **Tampermonkey（油猴）** 或 **ScriptCat（脚本猫）**，直接点击打开仓库内的 [`userscript/PureSB.user.js`](https://github.com/hglove/PureSB/raw/main/userscript/PureSB.user.js) 即可一键安装（页面右下角会出现极简 `⚙` 悬浮按钮，也可在脚本菜单打开设置）。
+- 如果已安装 **Tampermonkey（油猴）** 或 **ScriptCat（脚本猫）**，直接点击打开仓库内的 [`PureSB.user.js`（一键安装）](https://github.com/hglove/PureSB/releases/latest/download/PureSB.user.js) 即可一键安装（页面右下角会出现极简 `⚙` 悬浮按钮，也可在脚本菜单打开设置）。
 
 ---
 
