@@ -32,13 +32,13 @@
 ## 安装方式
 
 ### 方式一：浏览器扩展（Chrome / Edge / Arc / Brave 通用）
-1. 前往 [Releases](https://github.com/hglove/PureSB/releases) 下载最新 `PureSB-v2.0.0.zip` 并解压到本地文件夹。
+1. 前往 [Releases](https://github.com/sunshineBoy-code/PureSB/releases) 下载最新 `PureSB-v2.0.0.zip` 并解压到本地文件夹。
 2. 打开浏览器扩展管理页：`chrome://extensions/`（Edge 为 `edge://extensions/`）。
 3. 开启右上角 **「开发者模式」**，点击 **「加载已解压的扩展程序」**，选择解压后的文件夹即可。
 4. 刷新 [https://linux.sb/](https://linux.sb/)，点击工具栏 **PureSB** 图标即可自由切换主题。
 
 ### 方式二：油猴 / 脚本猫单文件脚本
-- 如果已安装 **Tampermonkey（油猴）** 或 **ScriptCat（脚本猫）**，直接点击打开仓库内的 [`PureSB.user.js`（一键安装）](https://github.com/hglove/PureSB/releases/latest/download/PureSB.user.js) 即可一键安装（页面右下角会出现极简 `⚙` 悬浮按钮，也可在脚本菜单打开设置）。
+- 如果已安装 **Tampermonkey（油猴）** 或 **ScriptCat（脚本猫）**，直接点击打开仓库内的 [`PureSB.user.js`（一键安装）](https://github.com/sunshineBoy-code/PureSB/releases/latest/download/PureSB.user.js) 即可一键安装（页面右下角会出现极简 `⚙` 悬浮按钮，也可在脚本菜单打开设置）。
 
 ---
 
