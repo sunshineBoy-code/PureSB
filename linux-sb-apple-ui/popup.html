@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureSB</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="panel">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="icon" class="brand-icon" />
+        <div class="brand-text">
+          <h1>PureSB</h1>
+          <p>linux.sb · 纯净苹果风阅读</p>
+        </div>
+      </div>
+      <label class="switch" title="启用或关闭美化">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="sections" id="controls-wrap">
+      <!-- Theme Skin Switcher -->
+      <section class="group">
+        <div class="group-title">主题皮肤</div>
+        <div class="theme-grid" role="radiogroup" aria-label="主题皮肤">
+          <button type="button" class="theme-btn" data-theme="apple">
+            <span class="theme-swatch swatch-apple"></span>
+            <span>Apple 极简</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme="paper">
+            <span class="theme-swatch swatch-paper"></span>
+            <span>纸墨护眼</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme="brutal">
+            <span class="theme-swatch swatch-brutal"></span>
+            <span>新粗野潮玩</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme="morandi">
+            <span class="theme-swatch swatch-morandi"></span>
+            <span>莫兰迪 M3</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme="linear">
+            <span class="theme-swatch swatch-linear"></span>
+            <span>极客暗黑</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme="vscode">
+            <span class="theme-swatch swatch-vscode"></span>
+            <span>VS Code 终端</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Appearance Segmented Control -->
+      <section class="group">
+        <div class="group-title">外观模式</div>
+        <div class="segmented" role="radiogroup" aria-label="外观模式">
+          <button type="button" class="seg-btn" data-appearance="auto">跟随网站</button>
+          <button type="button" class="seg-btn" data-appearance="light">浅色</button>
+          <button type="button" class="seg-btn" data-appearance="dark">深色</button>
+        </div>
+      </section>
+
+      <!-- Toggle List -->
+      <section class="group card-list">
+        <div class="row">
+          <div class="row-info">
+            <span class="row-label">毛玻璃材质</span>
+            <span class="row-desc">导航栏与侧边栏半透明模糊</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="glass" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="row-info">
+            <span class="row-label">宽屏阅读视图</span>
+            <span class="row-desc">自适应铺满 100% 屏幕宽度（全站生效）</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="wideWidth" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="row-info">
+            <span class="row-label">隐藏右侧推广</span>
+            <span class="row-desc">需要点击广告领积分时请关闭</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="hidePromo" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="row-info">
+            <span class="row-label">专注阅读模式</span>
+            <span class="row-desc">隐藏左侧公告与榜单小挂件</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="focusMode" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="row-info">
+            <span class="row-label">饼友备注标签</span>
+            <span class="row-desc">
+              <span id="tagCountDesc">已备注 0 位</span> ·
+              <button type="button" id="exportTagsBtn" class="inline-link">导出</button> /
+              <button type="button" id="importTagsBtn" class="inline-link">导入</button>
+              <span id="backupStatus" class="inline-status"></span>
+              <input type="file" id="importTagsFile" accept="application/json,.json" hidden />
+            </span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="userTags" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <a href="https://linux.sb/" target="_blank" rel="noopener">打开 linux.sb ↗</a>
+      <button type="button" id="resetBtn" class="reset-btn">恢复默认</button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
