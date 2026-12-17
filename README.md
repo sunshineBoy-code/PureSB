@@ -38,7 +38,9 @@
 4. 刷新 [https://linux.sb/](https://linux.sb/)，点击工具栏 **PureSB** 图标即可自由切换主题。
 
 ### 方式二：油猴 / 脚本猫单文件脚本
-- 如果已安装 **Tampermonkey（油猴）** 或 **ScriptCat（脚本猫）**，直接点击打开仓库内的 [`PureSB.user.js`（一键安装）](https://github.com/sunshineBoy-code/PureSB/releases/latest/download/PureSB.user.js) 即可一键安装（页面右下角会出现极简 `⚙` 悬浮按钮，也可在脚本菜单打开设置）。
+- 如果已安装 **Tampermonkey（油猴）** 或 **ScriptCat（脚本猫）**，直接点击以下任一链接即可一键安装（页面右下角会出现极简 `⚙` 悬浮按钮，也可在脚本菜单打开设置）：
+  - **Raw 直链安装**：[`PureSB.user.js`（GitHub Raw）](https://raw.githubusercontent.com/sunshineBoy-code/PureSB/main/PureSB.user.js)
+  - **Release 安装**：[`PureSB.user.js`（Latest Release）](https://github.com/sunshineBoy-code/PureSB/releases/latest/download/PureSB.user.js)
 
 ---
 
@@ -47,7 +49,7 @@
 | 文件名 | 大小 | SHA-256 |
 | --- | --- | --- |
 | `PureSB-v2.0.0.zip` | 39.3 KB | `3266bc47fa85ce75ba7bd3b3bbdadbc6875ef4aa396474385ccf3c9550f64af1` |
-| `PureSB.user.js` | 151.8 KB | `443a051a8850832f007a58d905349b8eae14bec8935e5119af942f4f730c6990` |
+| `PureSB.user.js` | 162.3 KB | `32eff61f9ae4c7e8c30dca8153c6a31cdbe14635e43a814a6afdb5c818787b1b` |
 | `PureSB-v1.1.0.zip` | 36.2 KB | `b9da7775cac875119f439b40453ebc49467d424ab13e845cbaff5ee0fd9b91a4` |
 | `PureSB-v1.0.4.zip` | 25.9 KB | `4f29574e58cb220e0cc82e74403d047021a1f2ab64f8d026301615f5b85af53e` |
 | `PureSB-v1.0.3.zip` | 25.1 KB | `36b2df7992c4fb2854f0739ff673c28eada472fb37a625eaff7c8aa67ac532c5` |
