@@ -42,7 +42,7 @@ const adaptedPopupCss = popupCss
 .puresb-fab {
   position: fixed;
   right: 20px;
-  bottom: 24px;
+  bottom: 72px;
   z-index: 2147483640;
   width: 42px;
   height: 42px;

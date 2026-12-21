@@ -86,9 +86,17 @@ html.lsb-apple-enabled {
   --info: var(--lsb-accent) !important;
   --info-soft: var(--lsb-accent-soft) !important;
   --focus-ring: var(--lsb-accent-ring) !important;
+  --shadow-base: rgba(16, 24, 40, 0.04) !important;
+  --shadow-medium: rgba(16, 24, 40, 0.08) !important;
+  --backdrop: rgba(17, 24, 39, 0.36) !important;
   --radius: var(--lsb-radius-lg) !important;
   --radius-sm: var(--lsb-radius-sm) !important;
   --font-mono: var(--lsb-font-mono) !important;
+}
+
+/* Force light promotion brightness when user forces PureSB light over site dark */
+html.lsb-apple-enabled[data-lsb-appearance="light"] .sidebar-promotions-wrap {
+  filter: none !important;
 }
 
 /* Dark Mode Palette (auto-sync with linux.sb dark attributes or forced dark) */
@@ -133,33 +141,58 @@ html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-themes-color-mode
   --lsb-orange: #ff9f0a;
   --lsb-orange-soft: rgba(255, 159, 10, 0.18);
 
+  --shadow-base: rgba(0, 0, 0, 0.38) !important;
+  --shadow-medium: rgba(0, 0, 0, 0.52) !important;
+  --backdrop: rgba(0, 0, 0, 0.54) !important;
+
   color-scheme: dark;
 }
 
-/* Default Desktop Balance: align top bar + (left-fixed sidebar + main content) to the EXACT same left & right edges */
+/* Default Desktop Balance: align top bar + (left-fixed sidebar + main content) to the EXACT same left & right edges.
+   Matches updated linux.sb (>=1024px) layout where .forum-enhancements-left-fixed sits inside main.wrap (left: auto)
+   and .forum-enhancements-page-content offsets via margin-left: var(--forum-enhancements-left-space). */
 html.lsb-apple-enabled .top .bar {
   padding-left: 12px !important;
   padding-right: 12px !important;
   box-sizing: border-box !important;
 }
 
-@media (min-width: 1536px) {
-  html.lsb-apple-enabled:has(.forum-enhancements-left-fixed) .top .bar {
-    max-width: calc(var(--forum-enhancements-page-width, 1200px) + 176px) !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    box-sizing: border-box !important;
+html.lsb-apple-enabled main.wrap {
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 1024px) {
+  html.lsb-apple-enabled body:has(.forum-enhancements-left-fixed) {
+    --forum-enhancements-left-space: 176px !important;
   }
 
-  html.lsb-apple-enabled main.wrap:has(.forum-enhancements-left-fixed) {
-    max-width: calc(var(--forum-enhancements-page-width, 1200px) + 176px) !important;
-    padding-left: 176px !important;
-    padding-right: 0 !important;
+  html.lsb-apple-enabled body:has(.forum-enhancements-left-fixed) :is(.wrap, .bar, .forum-more-panel, .footer) {
+    max-width: min(100%, calc(var(--forum-enhancements-page-width, 1200px) + 176px)) !important;
     box-sizing: border-box !important;
   }
 
   html.lsb-apple-enabled .forum-enhancements-left-fixed {
-    left: max(12px, calc((100vw - var(--forum-enhancements-page-width, 1200px) - 176px) / 2)) !important;
+    left: auto !important;
+    width: 164px !important;
+  }
+
+  html.lsb-apple-enabled .forum-enhancements-left-fixed + .forum-enhancements-page-content {
+    margin-left: 176px !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Prevent top-bar crowding on medium desktop viewports (1024px - 1240px) in standard mode */
+@media (min-width: 1024px) and (max-width: 1240px) {
+  html.lsb-apple-enabled:not([data-lsb-width="wide"]) form.meilisearch-search-top-form {
+    width: 176px !important;
+  }
+
+  html.lsb-apple-enabled:not([data-lsb-width="wide"]) .forum-enhancements-top-menu a.forum-link,
+  html.lsb-apple-enabled:not([data-lsb-width="wide"]) .top .bar-left-actions a {
+    padding: 5px 8px !important;
+    font-size: 12.5px !important;
   }
 }
 
@@ -173,7 +206,8 @@ html.lsb-apple-enabled[data-lsb-width="wide"] .top {
   padding-right: 0 !important;
 }
 
-html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar {
+html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar,
+html.lsb-apple-enabled[data-lsb-width="wide"] body:has(.forum-enhancements-left-fixed) .top .bar {
   max-width: 100% !important;
   width: 100% !important;
   padding-left: 16px !important;
@@ -181,7 +215,8 @@ html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar {
   box-sizing: border-box !important;
 }
 
-html.lsb-apple-enabled[data-lsb-width="wide"] main.wrap {
+html.lsb-apple-enabled[data-lsb-width="wide"] main.wrap,
+html.lsb-apple-enabled[data-lsb-width="wide"] body:has(.forum-enhancements-left-fixed) :is(.wrap, .forum-more-panel, .footer) {
   max-width: 100% !important;
   width: 100% !important;
   padding-left: 16px !important;
@@ -189,7 +224,14 @@ html.lsb-apple-enabled[data-lsb-width="wide"] main.wrap {
   box-sizing: border-box !important;
 }
 
-html.lsb-apple-enabled[data-lsb-width="wide"] .forum-enhancements-page-content,
+/* Keep .forum-enhancements-page-content width: auto so margin-left: 176px never causes horizontal overflow */
+html.lsb-apple-enabled[data-lsb-width="wide"] .forum-enhancements-page-content {
+  max-width: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
 html.lsb-apple-enabled[data-lsb-width="wide"] .home-shell,
 html.lsb-apple-enabled[data-lsb-width="wide"] .forum-layout,
 html.lsb-apple-enabled[data-lsb-width="wide"] .forum-main,
@@ -205,21 +247,6 @@ html.lsb-apple-enabled[data-lsb-width="wide"] .forum-oauth-workspace {
   box-sizing: border-box !important;
 }
 
-@media (min-width: 1536px) {
-  html.lsb-apple-enabled[data-lsb-width="wide"] {
-    --forum-enhancements-page-width: calc(100vw - 210px) !important;
-  }
-
-  html.lsb-apple-enabled[data-lsb-width="wide"] main.wrap:has(.forum-enhancements-left-fixed) {
-    padding-left: 194px !important;
-    padding-right: 16px !important;
-  }
-
-  html.lsb-apple-enabled[data-lsb-width="wide"] .forum-enhancements-left-fixed {
-    left: 16px !important;
-  }
-}
-
 @media (min-width: 1024px) {
   html.lsb-apple-enabled[data-lsb-width="wide"] .forum-layout.forum-layout-has-sidebar {
     grid-template-columns: minmax(0, 1fr) 256px !important;
@@ -229,14 +256,13 @@ html.lsb-apple-enabled[data-lsb-width="wide"] .forum-oauth-workspace {
     width: 256px !important;
   }
 
-  /* Wide mode top bar: place search box right between Brand (left) and Top Menu (right) */
-
+  /* Wide mode top bar: place search box cleanly between Brand (left) and Top Menu (right) with zero overlap */
   html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar {
     position: relative !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 16px !important;
+    gap: 14px !important;
   }
 
   html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-left,
@@ -252,10 +278,11 @@ html.lsb-apple-enabled[data-lsb-width="wide"] .forum-oauth-workspace {
   html.lsb-apple-enabled[data-lsb-width="wide"] .top form.meilisearch-search-top-form {
     order: 2 !important;
     margin: 0 auto !important;
-    width: min(480px, 36vw) !important;
-    max-width: 640px !important;
+    width: min(440px, 30vw) !important;
+    min-width: 160px !important;
+    max-width: 480px !important;
     height: 36px !important;
-    flex: 0 1 480px !important;
+    flex: 1 1 260px !important;
   }
 
   html.lsb-apple-enabled[data-lsb-width="wide"] .top form.meilisearch-search-top-form input[type="search"] {
@@ -266,26 +293,35 @@ html.lsb-apple-enabled[data-lsb-width="wide"] .forum-oauth-workspace {
 
   html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-left-actions {
     order: 3 !important;
-    margin-left: auto !important;
+    flex: 0 1 auto !important;
+    margin-left: 0 !important;
+  }
+
+  html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-action-group-before-search {
+    order: 4 !important;
     flex-shrink: 0 !important;
   }
 
   html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-action-group-after-search {
-    order: 4 !important;
+    order: 5 !important;
     flex-shrink: 0 !important;
+  }
+
+  html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-action-group:empty {
+    display: none !important;
   }
 }
 
-/* True viewport-center alignment for the search box on >=1440px screens */
-@media (min-width: 1440px) {
+/* True viewport-center alignment for the search box only when there is ample horizontal clearance (>=1680px) */
+@media (min-width: 1680px) {
   html.lsb-apple-enabled[data-lsb-width="wide"] .top form.meilisearch-search-top-form {
     position: absolute !important;
     left: 50% !important;
     top: 50% !important;
     transform: translate(-50%, -50%) !important;
     margin: 0 !important;
-    width: min(600px, 38vw) !important;
-    max-width: 640px !important;
+    width: min(540px, 32vw) !important;
+    max-width: 600px !important;
     height: 36px !important;
     z-index: 2 !important;
   }
@@ -624,25 +660,33 @@ html.lsb-apple-enabled[data-lsb-focus="on"] .forum-enhancements-left-fixed > .ca
 }
 
 /* --------------------------------------------------------------------------
-   6. Homepage Toolbar — Clean Apple Pill Tabs
+   6. Homepage, Profile & Subpage Toolbars — Clean Apple Pill Tabs
    -------------------------------------------------------------------------- */
-html.lsb-apple-enabled .topic-toolbar {
+html.lsb-apple-enabled .topic-toolbar,
+html.lsb-apple-enabled .profile-toolbar {
   padding: 0 0 12px !important;
+  margin-bottom: 10px !important;
   border-bottom: 1px solid var(--lsb-separator) !important;
   background: transparent !important;
+  align-items: center !important;
 }
 
-html.lsb-apple-enabled .topic-toolbar .tab-bar {
+html.lsb-apple-enabled .topic-toolbar .tab-bar,
+html.lsb-apple-enabled .profile-toolbar .tab-bar,
+html.lsb-apple-enabled .main-panel > .tab-bar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-html.lsb-apple-enabled .topic-toolbar a.tab {
+html.lsb-apple-enabled .topic-toolbar a.tab,
+html.lsb-apple-enabled .profile-toolbar a.tab,
+html.lsb-apple-enabled .main-panel > .tab-bar a.tab {
   border-radius: var(--lsb-radius-sm) !important;
   padding: 5px 11px !important;
   margin-left: 0 !important;
+  margin-top: 0 !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   color: var(--lsb-text-secondary) !important;
@@ -651,16 +695,60 @@ html.lsb-apple-enabled .topic-toolbar a.tab {
   transition: all 0.18s var(--lsb-ease) !important;
 }
 
-html.lsb-apple-enabled .topic-toolbar a.tab:hover {
+html.lsb-apple-enabled .topic-toolbar a.tab:hover,
+html.lsb-apple-enabled .profile-toolbar a.tab:hover,
+html.lsb-apple-enabled .main-panel > .tab-bar a.tab:hover {
   color: var(--lsb-text) !important;
   background: var(--lsb-bg-hover) !important;
 }
 
 html.lsb-apple-enabled .topic-toolbar a.tab.active,
-html.lsb-apple-enabled .topic-toolbar a.tab[aria-current="page"] {
+html.lsb-apple-enabled .topic-toolbar a.tab[aria-current="page"],
+html.lsb-apple-enabled .profile-toolbar a.tab.active,
+html.lsb-apple-enabled .profile-toolbar a.tab[aria-current="page"],
+html.lsb-apple-enabled .main-panel > .tab-bar a.tab.active,
+html.lsb-apple-enabled .main-panel > .tab-bar a.tab[aria-current="page"] {
   background: var(--lsb-accent-soft) !important;
   color: var(--lsb-accent) !important;
+  border-color: transparent !important;
   font-weight: 600 !important;
+}
+
+/* Keyword Filter Button ("屏蔽设置") & Settings Modal */
+html.lsb-apple-enabled .home-keyword-filter-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 30px !important;
+  padding: 0 11px !important;
+  border-radius: var(--lsb-radius-pill) !important;
+  border: 1px solid var(--lsb-border) !important;
+  background: var(--lsb-bg-secondary) !important;
+  color: var(--lsb-text-secondary) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background-color 0.16s var(--lsb-ease), border-color 0.16s var(--lsb-ease),
+    color 0.16s var(--lsb-ease) !important;
+}
+
+html.lsb-apple-enabled .home-keyword-filter-button:hover {
+  background: var(--lsb-accent-soft) !important;
+  border-color: var(--lsb-accent) !important;
+  color: var(--lsb-accent) !important;
+}
+
+html.lsb-apple-enabled .home-keyword-filter-settings,
+html.lsb-apple-enabled .sidebar-promotions-lottery-reward-dialog,
+html.lsb-apple-enabled .bio-card-pop {
+  background: var(--lsb-glass-nav) !important;
+  border: 1px solid var(--lsb-border) !important;
+  border-radius: var(--lsb-radius-xl) !important;
+  box-shadow: var(--lsb-shadow-float) !important;
+  color: var(--lsb-text) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
 }
 
 /* --------------------------------------------------------------------------
@@ -798,10 +886,78 @@ html.lsb-apple-enabled a.post-forum-badge:hover {
   color: var(--lsb-accent) !important;
 }
 
-html.lsb-apple-enabled span.topic-badge.pinned {
+html.lsb-apple-enabled span.topic-badge.pinned,
+html.lsb-apple-enabled span.topic-badge.pinned:not(.forum-pinned) {
   background: var(--lsb-accent-soft) !important;
   color: var(--lsb-accent) !important;
   font-weight: 600 !important;
+}
+
+html.lsb-apple-enabled span.topic-badge.self-pin-promotion-badge {
+  background: var(--lsb-orange-soft) !important;
+  color: var(--lsb-orange) !important;
+  font-weight: 600 !important;
+}
+
+/* Red-packet title status pills, unread notice, inline topic page pills & profile reply excerpts */
+html.lsb-apple-enabled .red-packet-title-status {
+  border-radius: var(--lsb-radius-pill) !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  vertical-align: middle !important;
+}
+
+html.lsb-apple-enabled .red-packet-title-status.is-ended {
+  background: var(--lsb-bg-tertiary) !important;
+  color: var(--lsb-text-tertiary) !important;
+}
+
+html.lsb-apple-enabled .red-packet-title-status.is-discussion,
+html.lsb-apple-enabled .red-packet-title-status.is-random,
+html.lsb-apple-enabled .red-packet-title-status.is-fixed {
+  background: var(--lsb-orange-soft) !important;
+  color: var(--lsb-orange) !important;
+}
+
+html.lsb-apple-enabled .red-packet-title-status.is-participated {
+  background: var(--lsb-green-soft) !important;
+  color: var(--lsb-green) !important;
+}
+
+html.lsb-apple-enabled .unread-topic-notice {
+  border-radius: var(--lsb-radius-pill) !important;
+  padding: 1px 7px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  background: var(--lsb-red-soft) !important;
+  color: var(--lsb-red) !important;
+}
+
+html.lsb-apple-enabled .topic-pages a {
+  border-radius: var(--lsb-radius-pill) !important;
+  background: var(--lsb-bg-tertiary) !important;
+  color: var(--lsb-text-secondary) !important;
+  padding: 0 6px !important;
+  font-size: 11px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html.lsb-apple-enabled .topic-pages a:hover {
+  background: var(--lsb-accent-soft) !important;
+  color: var(--lsb-accent) !important;
+}
+
+html.lsb-apple-enabled .profile-reply-excerpt {
+  margin: 6px 0 4px !important;
+  padding: 7px 11px !important;
+  border-radius: var(--lsb-radius-sm) !important;
+  background: var(--lsb-bg-secondary) !important;
+  border-left: 2.5px solid var(--lsb-accent) !important;
+  color: var(--lsb-text-secondary) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
 }
 
 html.lsb-apple-enabled .post-list-stats {
@@ -950,6 +1106,7 @@ html.lsb-apple-enabled .post-content blockquote {
 }
 
 html.lsb-apple-enabled .post-content pre {
+  position: relative !important;
   padding: 16px 18px !important;
   border-radius: var(--lsb-radius-lg) !important;
   background: #1d1d1f !important;
@@ -959,6 +1116,70 @@ html.lsb-apple-enabled .post-content pre {
   font-size: 13px !important;
   line-height: 1.6 !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Preserve top clearance when a code block includes the floating .code-block-lang header bar */
+html.lsb-apple-enabled .post-content pre:has(.code-block-lang) {
+  padding-top: 42px !important;
+}
+
+html.lsb-apple-enabled .post-content pre .code-block-lang {
+  border-radius: var(--lsb-radius-lg) var(--lsb-radius-lg) 0 0 !important;
+  font-family: var(--lsb-font-mono) !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.02em;
+}
+
+/* New Topic Detail Widgets: Red Packet Card, Footer Actions, Long Content Fold & Quote Refs */
+html.lsb-apple-enabled .red-packet-card {
+  margin-top: 16px !important;
+  padding: 16px 18px !important;
+  border: 1px solid var(--lsb-border) !important;
+  border-radius: var(--lsb-radius-lg) !important;
+  background: linear-gradient(135deg, var(--lsb-orange-soft), var(--lsb-bg-secondary) 55%, var(--lsb-accent-soft)) !important;
+  box-shadow: var(--lsb-shadow-sm) !important;
+}
+
+html.lsb-apple-enabled .topic-footer-actions {
+  border-top: 1px solid var(--lsb-separator) !important;
+}
+
+html.lsb-apple-enabled .topic-footer-actions button,
+html.lsb-apple-enabled .topic-footer-actions a.icon-action,
+html.lsb-apple-enabled .long-content-fold-toggle {
+  border-radius: var(--lsb-radius-pill) !important;
+  transition: background-color 0.16s var(--lsb-ease), color 0.16s var(--lsb-ease),
+    border-color 0.16s var(--lsb-ease), transform 0.14s var(--lsb-spring) !important;
+}
+
+html.lsb-apple-enabled .long-content-fold-toggle {
+  border: 1px solid var(--lsb-border) !important;
+  background: var(--lsb-bg-secondary) !important;
+  color: var(--lsb-text-secondary) !important;
+  font-weight: 500 !important;
+}
+
+html.lsb-apple-enabled .long-content-fold-toggle:hover {
+  background: var(--lsb-accent-soft) !important;
+  border-color: var(--lsb-accent) !important;
+  color: var(--lsb-accent) !important;
+}
+
+html.lsb-apple-enabled .quote-threads-reference {
+  border-radius: var(--lsb-radius-pill) !important;
+  padding: 1px 7px !important;
+  background: var(--lsb-bg-tertiary) !important;
+  color: var(--lsb-text-secondary) !important;
+  font-size: 11.5px !important;
+}
+
+html.lsb-apple-enabled .quote-threads-deleted-placeholder {
+  margin: 6px 0 8px 42px !important;
+  padding: 10px 14px !important;
+  border-radius: var(--lsb-radius-md) !important;
+  border: 1px dashed var(--lsb-border-strong) !important;
+  background: var(--lsb-bg-secondary) !important;
+  color: var(--lsb-text-tertiary) !important;
 }
 
 html.lsb-apple-enabled .post-content :not(pre) > code {
@@ -996,9 +1217,128 @@ html.lsb-apple-enabled aside.sidebar {
   gap: 14px !important;
 }
 
+/* Keep docked Article Outline card clear of the 54px sticky glass navbar (+6px delta over native 48px) */
+@media (min-width: 721px) {
+  html.lsb-apple-enabled body:has([data-back-to-top-layout][data-top-fixed="1"][data-sidebar-fixed="1"]) .sidebar {
+    --back-to-top-sidebar-offset: 66px !important;
+  }
+}
+
+/* Article Outline Card ("文章目录") */
+html.lsb-apple-enabled .topic-outline-card {
+  padding: 14px !important;
+  border-radius: var(--lsb-radius-xl) !important;
+}
+
+html.lsb-apple-enabled .topic-outline-title {
+  font-family: var(--lsb-font-display) !important;
+  font-weight: 600 !important;
+  color: var(--lsb-text) !important;
+}
+
+html.lsb-apple-enabled .topic-outline-toggle {
+  border-radius: var(--lsb-radius-pill) !important;
+  border: 1px solid var(--lsb-border) !important;
+  background: var(--lsb-bg-secondary) !important;
+  color: var(--lsb-text-secondary) !important;
+}
+
+html.lsb-apple-enabled .topic-outline-toggle:hover {
+  background: var(--lsb-accent-soft) !important;
+  border-color: var(--lsb-accent) !important;
+  color: var(--lsb-accent) !important;
+}
+
+html.lsb-apple-enabled .topic-outline-link {
+  border-radius: var(--lsb-radius-sm) !important;
+  color: var(--lsb-text-secondary) !important;
+  transition: background-color 0.16s var(--lsb-ease), color 0.16s var(--lsb-ease) !important;
+}
+
+html.lsb-apple-enabled .topic-outline-link:hover {
+  background: var(--lsb-bg-hover) !important;
+  color: var(--lsb-text) !important;
+}
+
+html.lsb-apple-enabled .topic-outline-link.is-active {
+  background: var(--lsb-accent-soft) !important;
+  color: var(--lsb-accent) !important;
+  font-weight: 600 !important;
+}
+
+/* Responsive fallback left navigation card (721px - 1023.98px) */
+html.lsb-apple-enabled .forum-enhancements-left-fallback a {
+  border-radius: var(--lsb-radius-md) !important;
+}
+
+html.lsb-apple-enabled .forum-enhancements-left-fallback a.active {
+  background: var(--lsb-accent-soft) !important;
+  color: var(--lsb-accent) !important;
+  font-weight: 600 !important;
+}
+
 /* User Card: Apple Account Overview & macOS System Settings Grouped Menu */
 html.lsb-apple-enabled .user-card .user-wrap {
   padding: 16px 14px 12px !important;
+}
+
+/* Other-user profile follow button (.user-follow-card-link) — pill matching .btn-post */
+html.lsb-apple-enabled a.user-follow-card-link {
+  border-radius: var(--lsb-radius-pill) !important;
+  background: var(--lsb-accent-soft) !important;
+  border: 1px solid var(--lsb-accent-ring) !important;
+  color: var(--lsb-accent) !important;
+  font-weight: 600 !important;
+  transition: background-color 0.16s var(--lsb-ease), color 0.16s var(--lsb-ease),
+    border-color 0.16s var(--lsb-ease), transform 0.14s var(--lsb-spring) !important;
+}
+
+html.lsb-apple-enabled a.user-follow-card-link:hover {
+  background: var(--lsb-accent) !important;
+  border-color: transparent !important;
+  color: var(--lsb-accent-fg, #ffffff) !important;
+}
+
+html.lsb-apple-enabled a.user-follow-card-link.is-following {
+  background: var(--lsb-bg-tertiary) !important;
+  border-color: transparent !important;
+  color: var(--lsb-text-secondary) !important;
+}
+
+html.lsb-apple-enabled a.user-follow-card-link.is-following:hover {
+  background: var(--lsb-bg-hover) !important;
+  color: var(--lsb-text) !important;
+}
+
+html.lsb-apple-enabled a.user-follow-card-link:active {
+  transform: scale(0.97) !important;
+}
+
+/* Compact ungrouped .user-links (e.g. other user's 4-link profile card) */
+html.lsb-apple-enabled .user-card .user-links:not(.lsb-macos-grouped) {
+  gap: 2px !important;
+  padding: 3px !important;
+  background: var(--lsb-bg-secondary) !important;
+  border: 1px solid var(--lsb-border) !important;
+  border-radius: 12px !important;
+}
+
+html.lsb-apple-enabled .user-card .user-links:not(.lsb-macos-grouped) > a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-height: 30px !important;
+  padding: 4px 6px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--lsb-text-secondary) !important;
+}
+
+html.lsb-apple-enabled .user-card .user-links:not(.lsb-macos-grouped) > a:hover {
+  background: var(--lsb-bg-solid) !important;
+  color: var(--lsb-accent) !important;
+  box-shadow: var(--lsb-shadow-sm) !important;
 }
 
 html.lsb-apple-enabled .user-follow-panel-info {
@@ -1628,7 +1968,11 @@ html.lsb-apple-enabled[data-lsb-appearance="dark"] .forum-enhancements-left-navi
 html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .home-shell,
 html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .card,
 html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .sidebar-card,
-html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .forum-enhancements-left-navigation {
+html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .forum-enhancements-left-navigation,
+html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .home-shell,
+html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .card,
+html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .sidebar-card,
+html.lsb-apple-enabled:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .forum-enhancements-left-navigation {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--lsb-shadow-card) !important;
 }
 
@@ -1832,6 +2176,24 @@ html.lsb-apple-enabled .meilisearch-search-highlight {
   padding: 0 4px !important;
   border-radius: 4px !important;
   font-weight: 600 !important;
+}
+
+/* Search sort controls in .meilisearch-search-summary */
+html.lsb-apple-enabled .meilisearch-search-summary button[type="submit"] {
+  border-radius: var(--lsb-radius-pill) !important;
+  padding: 4px 12px !important;
+  background: var(--lsb-bg-tertiary) !important;
+  color: var(--lsb-text) !important;
+  border: 1px solid var(--lsb-border) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+}
+
+html.lsb-apple-enabled .meilisearch-search-summary button[type="submit"]:hover {
+  background: var(--lsb-accent-soft) !important;
+  border-color: var(--lsb-accent) !important;
+  color: var(--lsb-accent) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -2547,11 +2909,20 @@ html.lsb-apple-enabled[data-lsb-theme="brutal"] .card:not(.sidebar-promotions-ca
 html.lsb-apple-enabled[data-lsb-theme="brutal"] .sidebar-card:not(.sidebar-promotions-card),
 html.lsb-apple-enabled[data-lsb-theme="brutal"] .forum-enhancements-left-navigation,
 html.lsb-apple-enabled[data-lsb-theme="brutal"] .reply-panel,
-html.lsb-apple-enabled[data-lsb-theme="brutal"] .node-popular {
+html.lsb-apple-enabled[data-lsb-theme="brutal"] .node-popular,
+html.lsb-apple-enabled[data-lsb-theme="brutal"] .red-packet-card,
+html.lsb-apple-enabled[data-lsb-theme="brutal"] .bio-card-pop {
   border: 2px solid #111111 !important;
   box-shadow: 4px 4px 0 #111111 !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+}
+
+html.lsb-apple-enabled[data-lsb-theme="brutal"] .home-keyword-filter-button,
+html.lsb-apple-enabled[data-lsb-theme="brutal"] a.user-follow-card-link {
+  border: 2px solid #111111 !important;
+  box-shadow: 2px 2px 0 #111111 !important;
+  font-weight: 700 !important;
 }
 
 html.lsb-apple-enabled[data-lsb-theme="brutal"] nav.forum-enhancements-left-navigation li a.active,
@@ -2588,7 +2959,8 @@ html.lsb-apple-enabled[data-lsb-theme="brutal"] .post-list-stats strong {
   font-weight: 800 !important;
 }
 
-html.lsb-apple-enabled[data-lsb-theme="brutal"] span.topic-badge.pinned {
+html.lsb-apple-enabled[data-lsb-theme="brutal"] span.topic-badge.pinned,
+html.lsb-apple-enabled[data-lsb-theme="brutal"] span.topic-badge.pinned:not(.forum-pinned) {
   background: #ffd60a !important;
   color: #111111 !important;
   border: 1.5px solid #111111 !important;
@@ -2623,7 +2995,8 @@ html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"
 }
 
 html.lsb-apple-enabled[data-lsb-theme="brutal"][data-lsb-appearance="dark"] .top,
-html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .top {
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .top,
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .top {
   background: #1c1c20 !important;
   border-bottom: 2px solid #ffd60a !important;
 }
@@ -2631,7 +3004,9 @@ html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"
 html.lsb-apple-enabled[data-lsb-theme="brutal"][data-lsb-appearance="dark"] .top .brand,
 html.lsb-apple-enabled[data-lsb-theme="brutal"][data-lsb-appearance="dark"] .forum-enhancements-top-menu a.forum-link,
 html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .top .brand,
-html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .forum-enhancements-top-menu a.forum-link {
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .forum-enhancements-top-menu a.forum-link,
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .top .brand,
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .forum-enhancements-top-menu a.forum-link {
   color: #f5f5f7 !important;
 }
 
@@ -2639,10 +3014,20 @@ html.lsb-apple-enabled[data-lsb-theme="brutal"][data-lsb-appearance="dark"] .hom
 html.lsb-apple-enabled[data-lsb-theme="brutal"][data-lsb-appearance="dark"] .card:not(.sidebar-promotions-card),
 html.lsb-apple-enabled[data-lsb-theme="brutal"][data-lsb-appearance="dark"] .sidebar-card:not(.sidebar-promotions-card),
 html.lsb-apple-enabled[data-lsb-theme="brutal"][data-lsb-appearance="dark"] .forum-enhancements-left-navigation,
+html.lsb-apple-enabled[data-lsb-theme="brutal"][data-lsb-appearance="dark"] .red-packet-card,
+html.lsb-apple-enabled[data-lsb-theme="brutal"][data-lsb-appearance="dark"] .bio-card-pop,
 html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .home-shell,
 html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .card:not(.sidebar-promotions-card),
 html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .sidebar-card:not(.sidebar-promotions-card),
-html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .forum-enhancements-left-navigation {
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .forum-enhancements-left-navigation,
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .red-packet-card,
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-color-scheme-dark-mode-theme="dark"] .bio-card-pop,
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .home-shell,
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .card:not(.sidebar-promotions-card),
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .sidebar-card:not(.sidebar-promotions-card),
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .forum-enhancements-left-navigation,
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .red-packet-card,
+html.lsb-apple-enabled[data-lsb-theme="brutal"]:not([data-lsb-appearance="light"])[data-dark-mode-theme="dark"] .bio-card-pop {
   border: 2px solid #ffd60a !important;
   box-shadow: 4px 4px 0 #ffd60a !important;
 }

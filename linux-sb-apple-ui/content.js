@@ -29,7 +29,7 @@
     },
     {
       title: '资产与荣誉',
-      keywords: ['我的积分', '我的烧饼', '我的称号', '邀请中心', '社区活跃度', '我的节点']
+      keywords: ['我的积分', '我的烧饼', '我的称号', '我的订单', '邀请中心', '社区活跃度', '我的节点']
     },
     {
       title: '偏好与管理',
@@ -80,7 +80,14 @@
         if (container.classList.contains('lsb-macos-grouped')) return;
 
         const directLinks = Array.from(container.children).filter((el) => el.tagName === 'A');
-        if (directLinks.length < 4) return;
+        // Skip small/other-user profile menus (e.g. 4-link "TA的主题/TA的回帖/私信管理/TA的收藏")
+        if (directLinks.length < 6) return;
+
+        const hasKnownPersonalLink = directLinks.some((link) => {
+          const text = (link.textContent || '').replace(/\s+/g, '');
+          return MENU_GROUPS.some((g) => g.keywords.some((kw) => text.includes(kw)));
+        });
+        if (!hasKnownPersonalLink) return;
 
         const buckets = MENU_GROUPS.map((g) => ({ title: g.title, items: [] }));
         const fallback = { title: '更多功能', items: [] };
@@ -531,6 +538,16 @@
       now.setDate(now.getDate() - parseInt(daysMatch[1], 10));
       return formatDayKey(now);
     }
+    const weeksMatch = t.match(/(\d+)\s*周前/);
+    if (weeksMatch) {
+      now.setDate(now.getDate() - parseInt(weeksMatch[1], 10) * 7);
+      return formatDayKey(now);
+    }
+    const monthsMatch = t.match(/(\d+)\s*个?月前/);
+    if (monthsMatch) {
+      now.setMonth(now.getMonth() - parseInt(monthsMatch[1], 10));
+      return formatDayKey(now);
+    }
     return null;
   }
 
@@ -542,22 +559,20 @@
       const href = titleLink ? titleLink.getAttribute('href') : '';
       let dayKey = null;
 
-      if (isRepliesTab) {
-        // On ?tab=replies, prefer the last-reply span time or topic timestamp
+      // Prefer exact Unix timestamp attribute present on both topics and replies tabs
+      const tsEl = li.querySelector('.post-meta span[data-performance-time]');
+      if (tsEl) {
+        const sec = parseInt(tsEl.getAttribute('data-performance-time'), 10);
+        if (!isNaN(sec) && sec > 0) {
+          dayKey = formatDayKey(new Date(sec * 1000));
+        }
+      }
+
+      if (!dayKey && isRepliesTab) {
         const replySpans = li.querySelectorAll('.post-meta a[href*="replyid="] span');
         for (let i = replySpans.length - 1; i >= 0; i--) {
           dayKey = parseRelativeOrDateText(replySpans[i].textContent);
           if (dayKey) break;
-        }
-      }
-
-      if (!dayKey) {
-        const tsEl = li.querySelector('.post-meta span[data-performance-time]');
-        if (tsEl) {
-          const sec = parseInt(tsEl.getAttribute('data-performance-time'), 10);
-          if (!isNaN(sec) && sec > 0) {
-            dayKey = formatDayKey(new Date(sec * 1000));
-          }
         }
       }
 
