@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PureSB",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "PureSB v2.1 — 面向 linux.sb（烧饼社区）的多风格主题美化引擎，适配新版左侧并入居中布局、文章目录、红包卡片与屏蔽设置，内置 6 套高颜值皮肤、全屏宽屏视图、饼友备注标签与个人主页活跃热力图。",
   "permissions": [
     "storage"

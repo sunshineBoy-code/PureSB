@@ -261,13 +261,20 @@ html.lsb-apple-enabled[data-lsb-width="wide"] .forum-oauth-workspace {
     position: relative !important;
     display: flex !important;
     align-items: center !important;
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
     gap: 14px !important;
   }
 
   html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-left,
   html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-right {
     display: contents !important;
+  }
+
+  /* Hide empty/site-hidden flex containers so display:contents never creates 0px phantom flex items */
+  html.lsb-apple-enabled[data-lsb-width="wide"] .top .forum-nav,
+  html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-action-group:empty,
+  html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-action-group-after-search:not(:has(> :not(.color-scheme-top-link))) {
+    display: none !important;
   }
 
   html.lsb-apple-enabled[data-lsb-width="wide"] .top .brand {
@@ -306,10 +313,6 @@ html.lsb-apple-enabled[data-lsb-width="wide"] .forum-oauth-workspace {
     order: 5 !important;
     flex-shrink: 0 !important;
   }
-
-  html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-action-group:empty {
-    display: none !important;
-  }
 }
 
 /* True viewport-center alignment for the search box only when there is ample horizontal clearance (>=1680px) */
@@ -320,10 +323,14 @@ html.lsb-apple-enabled[data-lsb-width="wide"] .forum-oauth-workspace {
     top: 50% !important;
     transform: translate(-50%, -50%) !important;
     margin: 0 !important;
-    width: min(540px, 32vw) !important;
-    max-width: 600px !important;
+    width: min(520px, 30vw) !important;
+    max-width: 560px !important;
     height: 36px !important;
     z-index: 2 !important;
+  }
+
+  html.lsb-apple-enabled[data-lsb-width="wide"] .top .bar-left-actions {
+    margin-left: auto !important;
   }
 }
 

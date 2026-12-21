@@ -2,7 +2,7 @@
 
 > 面向 [linux.sb](https://linux.sb/)（烧饼社区）的多风格高颜值主题美化引擎 — 同时提供 **Chrome / Edge 浏览器扩展（Manifest V3）** 与 **油猴 / 脚本猫单文件脚本**。
 
-![Version](https://img.shields.io/badge/version-2.1.0-0071e3?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.1.1-0071e3?style=flat-square)
 ![Manifest](https://img.shields.io/badge/manifest-V3-34c759?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-6e6e73?style=flat-square)
 
@@ -32,7 +32,7 @@
 ## 安装方式
 
 ### 方式一：浏览器扩展（Chrome / Edge / Arc / Brave 通用）
-1. 前往 [Releases](https://github.com/sunshineBoy-code/PureSB/releases) 下载最新 `PureSB-v2.1.0.zip` 并解压到本地文件夹。
+1. 前往 [Releases](https://github.com/sunshineBoy-code/PureSB/releases) 下载最新 `PureSB-v2.1.1.zip` 并解压到本地文件夹。
 2. 打开浏览器扩展管理页：`chrome://extensions/`（Edge 为 `edge://extensions/`）。
 3. 开启右上角 **「开发者模式」**，点击 **「加载已解压的扩展程序」**，选择解压后的文件夹即可。
 4. 刷新 [https://linux.sb/](https://linux.sb/)，点击工具栏 **PureSB** 图标即可自由切换主题。
@@ -48,6 +48,8 @@
 
 | 文件名 | 大小 | SHA-256 |
 | --- | --- | --- |
+| `PureSB-v2.1.1.zip` | 42.8 KB | `50e6a749e304317a527a1046eb9c7ec3fd4684ad7af1efc4cd946f90043684c8` |
+| `PureSB.user.js` (v2.1.1) | 187.8 KB | `a10211b40b79f12f727306e5ab4e7c136a0901c175fe33d1041ff292436255c6` |
 | `PureSB-v2.1.0.zip` | 42.7 KB | `493638eb58ed6091012e134bde642a642fa75f4cc68f6982ad0c886d3ffc4dad` |
 | `PureSB.user.js` (v2.1.0) | 187.4 KB | `e692303a5973d85b0145b0d1a82aa12735b630b822d0e29d352fae023e1720e3` |
 | `PureSB-v2.0.0.zip` | 39.3 KB | `3266bc47fa85ce75ba7bd3b3bbdadbc6875ef4aa396474385ccf3c9550f64af1` |
@@ -59,8 +61,8 @@
 | `PureSB-v1.0.0.zip` | 24.7 KB | `d7649aafa3aa7e247ab8921cea08f38d360877b9d1b945e141e0caf32e557ea0` |
 
 校验命令：
-- **Windows PowerShell**：`Get-FileHash .\PureSB-v2.1.0.zip -Algorithm SHA256`
-- **macOS / Linux**：`shasum -a 256 PureSB-v2.1.0.zip`
+- **Windows PowerShell**：`Get-FileHash .\PureSB-v2.1.1.zip -Algorithm SHA256`
+- **macOS / Linux**：`shasum -a 256 PureSB-v2.1.1.zip`
 
 ---
 
